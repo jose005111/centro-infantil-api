@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserProfile;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -12,34 +13,43 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
     protected static ?string $password;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'nome' => fake()->name(),
+            'nome_utilizador' => fake()->unique()->userName(),
             'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
+            'telefone' => fake()->phoneNumber(),
             'password' => static::$password ??= Hash::make('password'),
+            'perfil' => UserProfile::Secretaria,
+            'activo' => true,
+            'deve_alterar_password' => false,
+            'ultimo_acesso_em' => now(),
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    public function gestor(): static
     {
         return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+            'perfil' => UserProfile::Gestor,
+        ]);
+    }
+
+    public function encarregado(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'perfil' => UserProfile::Encarregado,
+        ]);
+    }
+
+    public function mustChangePassword(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'deve_alterar_password' => true,
+            'ultimo_acesso_em' => null,
         ]);
     }
 }

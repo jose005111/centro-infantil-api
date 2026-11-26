@@ -1,0 +1,30 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Models\Caregiver;
+use App\Models\CaregiverSchoolClass;
+use App\Models\SchoolClass;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+/** @extends Factory<CaregiverSchoolClass> */
+class CaregiverSchoolClassFactory extends Factory
+{
+    public function definition(): array
+    {
+        return [
+            'caregiver_id' => Caregiver::factory(),
+            'school_class_id' => SchoolClass::factory(),
+            'e_responsavel' => false,
+            'data_inicio' => fake()->date(),
+            'data_fim' => null,
+        ];
+    }
+
+    public function responsible(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'e_responsavel' => true,
+        ]);
+    }
+}
