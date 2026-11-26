@@ -7,7 +7,9 @@ use App\Models\AnnouncementSchoolClass;
 use App\Models\SchoolClass;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<AnnouncementSchoolClass> */
+/**
+ * @extends Factory<AnnouncementSchoolClass>
+ */
 class AnnouncementSchoolClassFactory extends Factory
 {
     public function definition(): array

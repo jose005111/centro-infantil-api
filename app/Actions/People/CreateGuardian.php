@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Actions\People;
+
+use App\Actions\Audit\RecordAudit;
+use App\Enums\UserProfile;
+use App\Models\Guardian;
+use App\Models\User;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+
+final class CreateGuardian
+{
+    public function __construct(private readonly RecordAudit $recordAudit) {}
+
+    public function execute(array $data, User $actor): array
+    {
+        return DB::transaction(function () use ($data, $actor): array {
+            $conta = $data['conta'] ?? null;
+            unset($data['conta']);
+            $passwordTemporaria = null;
+
+            if (is_array($conta)) {
+                $passwordTemporaria = Str::password(16);
+                $utilizador = User::query()->create([
+                    'nome' => $data['nome_completo'],
+                    'nome_utilizador' => $conta['nome_utilizador'],
+                    'email' => $conta['email'] ?? null,
+                    'telefone' => $conta['telefone'] ?? ($data['telefone'] ?? null),
+                    'password' => Hash::make($passwordTemporaria),
+                    'perfil' => UserProfile::Encarregado,
+                    'activo' => true,
+                    'deve_alterar_password' => true,
+                    'ultimo_acesso_em' => null,
+                ]);
+                $data['user_id'] = $utilizador->getKey();
+            }
+
+            $guardian = Guardian::query()->create($data);
+
+            $this->recordAudit->execute('encarregado.criado', $guardian, [], [
+                'nome_completo' => $guardian->nome_completo,
+                'telefone' => $guardian->telefone,
+                'email' => $guardian->email,
+            ], $actor);
+
+            return [
+                'guardian' => $guardian,
+                'password_temporaria' => $passwordTemporaria,
+            ];
+        }, 3);
+    }
+}

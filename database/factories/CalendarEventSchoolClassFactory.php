@@ -7,7 +7,9 @@ use App\Models\CalendarEventSchoolClass;
 use App\Models\SchoolClass;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<CalendarEventSchoolClass> */
+/**
+ * @extends Factory<CalendarEventSchoolClass>
+ */
 class CalendarEventSchoolClassFactory extends Factory
 {
     public function definition(): array

@@ -9,4 +9,15 @@ enum EnrollmentStatus: string
     case Cancelada = 'cancelada';
     case Transferida = 'transferida';
     case Concluida = 'concluida';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pendente => 'Pendente',
+            self::Activa => 'Activa',
+            self::Cancelada => 'Cancelada',
+            self::Transferida => 'Transferida',
+            self::Concluida => 'Concluida',
+        };
+    }
 }

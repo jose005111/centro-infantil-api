@@ -4,9 +4,14 @@ namespace App\Enums;
 
 enum FeeCategory: string
 {
-    case Matricula = 'matricula';
-    case Confirmacao = 'confirmacao';
     case Propina = 'propina';
-    case Uniforme = 'uniforme';
-    case Outro = 'outro';
+    case Servico = 'servico';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Propina => 'Propina',
+            self::Servico => 'Servico',
+        };
+    }
 }

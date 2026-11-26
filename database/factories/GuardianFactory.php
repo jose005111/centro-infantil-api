@@ -6,29 +6,36 @@ use App\Models\Guardian;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<Guardian> */
+/**
+ * @extends Factory<Guardian>
+ */
 class GuardianFactory extends Factory
 {
     public function definition(): array
     {
         return [
-            'user_id' => User::factory()->encarregado(),
-            'nome_completo' => fake()->name(),
+            'user_id' => null,
+            'nome_completo' => fake()->randomElement([
+                'Maria Silva',
+                'Joao Bento',
+                'Ana Costa',
+                'Pedro Nhonga',
+            ]),
             'tipo_documento' => 'BI',
             'numero_documento' => fake()->unique()->numerify('#########'),
-            'telefone' => fake()->phoneNumber(),
-            'telefone_alternativo' => fake()->optional()->phoneNumber(),
-            'email' => fake()->optional()->safeEmail(),
-            'morada' => fake()->optional()->address(),
-            'profissao' => fake()->optional()->jobTitle(),
-            'local_trabalho' => fake()->optional()->company(),
+            'telefone' => '9'.fake()->numerify('########'),
+            'telefone_alternativo' => null,
+            'email' => fake()->unique()->safeEmail(),
+            'morada' => 'Rua '.fake()->numberBetween(1, 200).', Luanda',
+            'profissao' => fake()->randomElement(['Professor', 'Enfermeiro', 'Comerciante', 'Funcionario publico']),
+            'local_trabalho' => 'Luanda',
         ];
     }
 
-    public function withoutUser(): static
+    public function comConta(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'user_id' => null,
+        return $this->state(fn (array $attributes): array => [
+            'user_id' => User::factory()->encarregado(),
         ]);
     }
 }

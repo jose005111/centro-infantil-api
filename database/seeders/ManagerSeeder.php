@@ -10,7 +10,7 @@ class ManagerSeeder extends Seeder
 {
     public function run(): void
     {
-        $password = env('GESTOR_PASSWORD');
+        $password = config('seeding.manager_password');
 
         if (! $password) {
             $this->command?->warn('Defina GESTOR_PASSWORD no .env para criar o utilizador gestor.');

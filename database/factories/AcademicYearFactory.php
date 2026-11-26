@@ -5,24 +5,26 @@ namespace Database\Factories;
 use App\Models\AcademicYear;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<AcademicYear> */
+/**
+ * @extends Factory<AcademicYear>
+ */
 class AcademicYearFactory extends Factory
 {
     public function definition(): array
     {
-        $year = fake()->unique()->year();
+        $ano = fake()->unique()->numberBetween(2020, 2040);
 
         return [
-            'nome' => $year.'/'.($year + 1),
-            'data_inicio' => $year.'-09-01',
-            'data_fim' => ($year + 1).'-07-31',
+            'nome' => 'Ano Lectivo '.$ano,
+            'data_inicio' => $ano.'-01-15',
+            'data_fim' => $ano.'-12-20',
             'activo' => false,
         ];
     }
 
-    public function active(): static
+    public function activo(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'activo' => true,
         ]);
     }

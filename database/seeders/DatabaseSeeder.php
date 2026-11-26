@@ -11,8 +11,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             ManagerSeeder::class,
             InstitutionSettingsSeeder::class,
+            OrganizationSeeder::class,
+            FinanceSeeder::class,
             DevelopmentAreaSeeder::class,
-            FeeTypeSeeder::class,
         ]);
     }
 }

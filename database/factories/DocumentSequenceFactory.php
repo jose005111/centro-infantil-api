@@ -5,7 +5,9 @@ namespace Database\Factories;
 use App\Models\DocumentSequence;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<DocumentSequence> */
+/**
+ * @extends Factory<DocumentSequence>
+ */
 class DocumentSequenceFactory extends Factory
 {
     public function definition(): array
@@ -13,7 +15,7 @@ class DocumentSequenceFactory extends Factory
         return [
             'tipo' => fake()->unique()->word(),
             'ano' => fake()->year(),
-            'ultimo_numero' => 0,
+            'ultimo_numero' => fake()->numberBetween(0, 1000),
         ];
     }
 }

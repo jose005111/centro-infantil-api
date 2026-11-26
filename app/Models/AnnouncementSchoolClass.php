@@ -2,17 +2,28 @@
 
 namespace App\Models;
 
+use Database\Factories\AnnouncementSchoolClassFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\Pivot;
+use Illuminate\Support\Carbon;
 
-#[Table('announcement_school_class', incrementing: false, timestamps: true)]
+/**
+ * @property int $announcement_id
+ * @property int $school_class_id
+ * @property-read Announcement|null $announcement
+ * @property-read SchoolClass|null $schoolClass
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ */
 #[Fillable(['announcement_id', 'school_class_id'])]
-class AnnouncementSchoolClass extends Pivot
+class AnnouncementSchoolClass extends Model
 {
+    /** @use HasFactory<AnnouncementSchoolClassFactory> */
     use HasFactory;
+
+    protected $table = 'announcement_school_class';
 
     public function announcement(): BelongsTo
     {

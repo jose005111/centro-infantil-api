@@ -9,19 +9,21 @@ use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<Payment> */
+/**
+ * @extends Factory<Payment>
+ */
 class PaymentFactory extends Factory
 {
     public function definition(): array
     {
         return [
             'guardian_id' => Guardian::factory(),
-            'data_pagamento' => fake()->date(),
-            'valor' => fake()->randomFloat(2, 5000, 100000),
-            'metodo' => PaymentMethod::Numerario,
-            'referencia' => fake()->optional()->numerify('REF-######'),
+            'data_pagamento' => today('Africa/Luanda')->toDateString(),
+            'valor' => '15000.00',
+            'metodo' => PaymentMethod::Numerario->value,
+            'referencia' => 'PAG-'.fake()->unique()->numerify('########'),
             'comprovativo_caminho' => null,
-            'estado' => PaymentStatus::Confirmado,
+            'estado' => PaymentStatus::Confirmado->value,
             'received_by' => User::factory(),
             'cancelled_by' => null,
             'anulado_em' => null,
@@ -29,13 +31,13 @@ class PaymentFactory extends Factory
         ];
     }
 
-    public function cancelled(User $cancelledBy): static
+    public function anulado(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'estado' => PaymentStatus::Anulado,
-            'cancelled_by' => $cancelledBy->id,
-            'anulado_em' => now(),
-            'motivo_anulacao' => fake()->sentence(),
+        return $this->state(fn (array $attributes): array => [
+            'estado' => PaymentStatus::Anulado->value,
+            'cancelled_by' => User::factory(),
+            'anulado_em' => now('Africa/Luanda'),
+            'motivo_anulacao' => 'Pagamento registado por engano.',
         ]);
     }
 }

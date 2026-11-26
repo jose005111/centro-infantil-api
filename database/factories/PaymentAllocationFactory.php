@@ -7,7 +7,9 @@ use App\Models\Payment;
 use App\Models\PaymentAllocation;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<PaymentAllocation> */
+/**
+ * @extends Factory<PaymentAllocation>
+ */
 class PaymentAllocationFactory extends Factory
 {
     public function definition(): array
@@ -15,7 +17,7 @@ class PaymentAllocationFactory extends Factory
         return [
             'payment_id' => Payment::factory(),
             'invoice_id' => Invoice::factory(),
-            'valor' => fake()->randomFloat(2, 1000, 20000),
+            'valor' => '15000.00',
         ];
     }
 }

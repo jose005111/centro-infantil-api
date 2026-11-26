@@ -6,17 +6,19 @@ use App\Models\CalendarEvent;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<CalendarEvent> */
+/**
+ * @extends Factory<CalendarEvent>
+ */
 class CalendarEventFactory extends Factory
 {
     public function definition(): array
     {
         return [
             'titulo' => fake()->sentence(3),
-            'descricao' => fake()->optional()->paragraph(),
-            'inicio_em' => fake()->dateTimeBetween('now', '+1 month'),
-            'fim_em' => fake()->optional()->dateTimeBetween('+1 month', '+2 months'),
-            'local' => fake()->optional()->word(),
+            'descricao' => fake()->paragraph(),
+            'inicio_em' => now('Africa/Luanda')->addDay(),
+            'fim_em' => null,
+            'local' => fake()->address(),
             'para_todos' => false,
             'publicado_em' => null,
             'created_by' => User::factory(),
@@ -25,8 +27,15 @@ class CalendarEventFactory extends Factory
 
     public function published(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'publicado_em' => now(),
+        return $this->state(fn (array $attributes): array => [
+            'publicado_em' => now('Africa/Luanda')->subDay(),
+        ]);
+    }
+
+    public function paraTodos(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'para_todos' => true,
         ]);
     }
 }

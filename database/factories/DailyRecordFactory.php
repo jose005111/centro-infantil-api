@@ -8,30 +8,45 @@ use App\Models\Enrollment;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<DailyRecord> */
+/**
+ * @extends Factory<DailyRecord>
+ */
 class DailyRecordFactory extends Factory
 {
     public function definition(): array
     {
         return [
             'enrollment_id' => Enrollment::factory(),
-            'data' => fake()->date(),
-            'presenca' => AttendanceStatus::Presente,
-            'participacao' => fake()->optional()->word(),
-            'comportamento' => fake()->optional()->word(),
-            'alimentacao' => fake()->optional()->word(),
-            'descanso' => fake()->optional()->word(),
-            'actividades' => fake()->optional()->sentence(),
-            'observacoes' => fake()->optional()->sentence(),
-            'visivel_encarregado' => false,
+            'data' => today('Africa/Luanda')->toDateString(),
+            'presenca' => AttendanceStatus::Presente->value,
+            'participacao' => null,
+            'comportamento' => null,
+            'alimentacao' => null,
+            'descanso' => null,
+            'actividades' => null,
+            'observacoes' => null,
             'recorded_by' => User::factory(),
         ];
     }
 
-    public function visibleToGuardian(): static
+    public function ausente(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'visivel_encarregado' => true,
+        return $this->state(fn (array $attributes): array => [
+            'presenca' => AttendanceStatus::Ausente->value,
+        ]);
+    }
+
+    public function atrasado(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'presenca' => AttendanceStatus::Atrasado->value,
+        ]);
+    }
+
+    public function justificado(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'presenca' => AttendanceStatus::Justificado->value,
         ]);
     }
 }

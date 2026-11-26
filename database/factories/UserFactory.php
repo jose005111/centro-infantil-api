@@ -38,10 +38,24 @@ class UserFactory extends Factory
         ]);
     }
 
+    public function cuidadora(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'perfil' => UserProfile::Cuidadora,
+        ]);
+    }
+
     public function encarregado(): static
     {
         return $this->state(fn (array $attributes) => [
             'perfil' => UserProfile::Encarregado,
+        ]);
+    }
+
+    public function inactivo(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'activo' => false,
         ]);
     }
 

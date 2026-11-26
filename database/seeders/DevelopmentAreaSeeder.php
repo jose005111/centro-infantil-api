@@ -9,10 +9,16 @@ class DevelopmentAreaSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['cognitiva', 'linguagem', 'motora', 'socioemocional', 'autonomia'] as $nome) {
-            DevelopmentArea::query()->updateOrCreate(
-                ['nome' => $nome],
-                ['activo' => true]
+        foreach ([
+            ['nome' => 'cognitiva'],
+            ['nome' => 'linguagem'],
+            ['nome' => 'motora'],
+            ['nome' => 'socioemocional'],
+            ['nome' => 'autonomia'],
+        ] as $developmentArea) {
+            DevelopmentArea::query()->firstOrCreate(
+                ['nome' => $developmentArea['nome']],
+                ['descricao' => null, 'activo' => true]
             );
         }
     }

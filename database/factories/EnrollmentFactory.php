@@ -11,41 +11,39 @@ use App\Models\Student;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<Enrollment> */
+/**
+ * @extends Factory<Enrollment>
+ */
 class EnrollmentFactory extends Factory
 {
     public function definition(): array
     {
         return [
-            'numero_matricula' => 'M'.fake()->unique()->numerify('######'),
+            'numero_matricula' => 'MAT-'.fake()->unique()->numerify('######'),
             'student_id' => Student::factory(),
             'academic_year_id' => AcademicYear::factory(),
-            'school_class_id' => null,
-            'tipo' => EnrollmentType::Nova,
-            'estado' => EnrollmentStatus::Pendente,
-            'data_matricula' => fake()->date(),
-            'observacoes' => fake()->optional()->sentence(),
+            'school_class_id' => fn (array $attributes) => SchoolClass::factory()
+                ->state(['academic_year_id' => $attributes['academic_year_id']]),
+            'tipo' => fake()->randomElement(EnrollmentType::cases())->value,
+            'estado' => EnrollmentStatus::Activa->value,
+            'data_matricula' => today('Africa/Luanda')->toDateString(),
+            'observacoes' => null,
             'registered_by' => User::factory(),
         ];
     }
 
-    public function activeInClass(): static
+    public function pendente(): static
     {
-        return $this->state(function (array $attributes) {
-            $schoolClass = SchoolClass::factory()->create();
-
-            return [
-                'estado' => EnrollmentStatus::Activa,
-                'academic_year_id' => $schoolClass->academic_year_id,
-                'school_class_id' => $schoolClass->id,
-            ];
-        });
+        return $this->state(fn (array $attributes): array => [
+            'estado' => EnrollmentStatus::Pendente->value,
+            'school_class_id' => null,
+        ]);
     }
 
-    public function confirmed(): static
+    public function activa(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'tipo' => EnrollmentType::Confirmacao,
+        return $this->state(fn (array $attributes): array => [
+            'estado' => EnrollmentStatus::Activa->value,
         ]);
     }
 }

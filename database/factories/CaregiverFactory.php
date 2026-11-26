@@ -4,34 +4,43 @@ namespace Database\Factories;
 
 use App\Enums\CaregiverFunction;
 use App\Models\Caregiver;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<Caregiver> */
+/**
+ * @extends Factory<Caregiver>
+ */
 class CaregiverFactory extends Factory
 {
     public function definition(): array
     {
         return [
-            'nome_completo' => fake()->name(),
+            'user_id' => null,
+            'nome_completo' => fake()->randomElement([
+                'Cecilia Mateus',
+                'Ana Paulo',
+                'Joana Nhonga',
+                'Teresa Bunga',
+            ]),
             'numero_documento' => fake()->unique()->numerify('#########'),
-            'telefone' => fake()->phoneNumber(),
-            'morada' => fake()->optional()->address(),
-            'funcao' => CaregiverFunction::Educadora,
+            'telefone' => '9'.fake()->numerify('########'),
+            'morada' => 'Rua '.fake()->numberBetween(1, 200).', Luanda',
+            'funcao' => CaregiverFunction::Cuidadora->value,
             'activo' => true,
         ];
     }
 
-    public function cuidadora(): static
+    public function activa(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'funcao' => CaregiverFunction::Cuidadora,
+        return $this->state(fn (array $attributes): array => [
+            'activo' => true,
         ]);
     }
 
-    public function inactive(): static
+    public function comConta(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'activo' => false,
+        return $this->state(fn (array $attributes): array => [
+            'user_id' => User::factory()->cuidadora(),
         ]);
     }
 }

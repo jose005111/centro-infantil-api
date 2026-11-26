@@ -7,7 +7,9 @@ use App\Models\CaregiverSchoolClass;
 use App\Models\SchoolClass;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<CaregiverSchoolClass> */
+/**
+ * @extends Factory<CaregiverSchoolClass>
+ */
 class CaregiverSchoolClassFactory extends Factory
 {
     public function definition(): array
@@ -16,14 +18,14 @@ class CaregiverSchoolClassFactory extends Factory
             'caregiver_id' => Caregiver::factory(),
             'school_class_id' => SchoolClass::factory(),
             'e_responsavel' => false,
-            'data_inicio' => fake()->date(),
+            'data_inicio' => today('Africa/Luanda')->toDateString(),
             'data_fim' => null,
         ];
     }
 
-    public function responsible(): static
+    public function responsavel(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'e_responsavel' => true,
         ]);
     }

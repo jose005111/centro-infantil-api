@@ -6,7 +6,9 @@ use App\Models\Announcement;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/** @extends Factory<Announcement> */
+/**
+ * @extends Factory<Announcement>
+ */
 class AnnouncementFactory extends Factory
 {
     public function definition(): array
@@ -16,16 +18,22 @@ class AnnouncementFactory extends Factory
             'conteudo' => fake()->paragraph(),
             'para_todos' => false,
             'publicado_em' => null,
-            'expira_em' => fake()->optional()->dateTimeBetween('+1 month', '+3 months'),
+            'expira_em' => null,
             'created_by' => User::factory(),
         ];
     }
 
     public function published(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
+            'publicado_em' => now('Africa/Luanda')->subDay(),
+        ]);
+    }
+
+    public function paraTodos(): static
+    {
+        return $this->state(fn (array $attributes): array => [
             'para_todos' => true,
-            'publicado_em' => now(),
         ]);
     }
 }

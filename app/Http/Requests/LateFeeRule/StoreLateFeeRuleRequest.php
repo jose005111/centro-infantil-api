@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Requests\LateFeeRule;
+
+use App\Actions\Finance\MoneyCalculator;
+use App\Enums\LateFeeType;
+use App\Http\Requests\ApiFormRequest;
+use App\Models\LateFeeRule;
+use Closure;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
+
+class StoreLateFeeRuleRequest extends ApiFormRequest
+{
+    public function authorize(): bool
+    {
+        return Gate::allows('create', LateFeeRule::class);
+    }
+
+    public function rules(): array
+    {
+        return [
+            'academic_year_id' => ['required', 'integer', Rule::exists('academic_years', 'id')],
+            'grade_level_id' => ['nullable', 'integer', Rule::exists('grade_levels', 'id')],
+            'tipo' => ['required', Rule::enum(LateFeeType::class)],
+            'valor' => [
+                'required',
+                'string',
+                'regex:/^\d{1,12}(\.\d{1,2})?$/',
+                function (string $attribute, mixed $value, Closure $fail): void {
+                    if (! MoneyCalculator::isPositive((string) $value)) {
+                        $fail('O campo valor deve ser maior que zero.');
+                    }
+                },
+            ],
+            'dias_tolerancia' => ['integer', 'min:0'],
+            'activo' => ['boolean'],
+            'classe_chave' => ['prohibited'],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return array_merge(parent::attributes(), [
+            'academic_year_id' => 'ano lectivo',
+            'grade_level_id' => 'classe',
+            'tipo' => 'tipo de multa',
+            'valor' => 'valor',
+            'dias_tolerancia' => 'dias de tolerancia',
+            'classe_chave' => 'chave da classe',
+        ]);
+    }
+}
